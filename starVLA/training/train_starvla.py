@@ -67,7 +67,7 @@ def setup_directories(cfg) -> Path:
         # create output directory and checkpoint directory
         os.makedirs(output_dir, exist_ok=True)
         os.makedirs(output_dir / "checkpoints", exist_ok=True)
-
+        
         # save config
         OmegaConf.save(cfg, output_dir / "config.yaml")
         with open(output_dir / "config.yaml", "r") as f_yaml, open(output_dir / "config.json", "w") as f_json:
@@ -471,5 +471,4 @@ if __name__ == "__main__":
         debugpy.listen(("0.0.0.0", 10092))
         print("🔍 Rank 0 waiting for debugger attach on port 10092...")
         debugpy.wait_for_client()
-
     main(cfg)

@@ -51,7 +51,9 @@ def build_framework(cfg):
     elif cfg.framework.name == "QwenFast":
         from starVLA.model.framework.QwenFast import Qwenvl_Fast
         return Qwenvl_Fast(cfg)
-
+    elif cfg.framework.name == "QwenFastWMPO":
+        from starVLA.model.framework.QwenFastWMPO import Qwenvl_Fast_WMPO
+        return Qwenvl_Fast_WMPO(cfg)
     # auto detect from registry
     framework_id = cfg.framework.name
     if framework_id not in FRAMEWORK_REGISTRY._registry:

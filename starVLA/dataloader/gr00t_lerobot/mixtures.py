@@ -11,7 +11,9 @@ from typing import Dict, List, Tuple
 # Dataset mixture name mapped to a list of tuples containing:
 ## {nakename: [(data_name, sampling_weight, robot_type)] }
 DATASET_NAMED_MIXTURES = {
-
+    "coffee": [
+        ("coffee", 1.0, "mimicgen_franka"),
+    ],
     "libero_all": [
         ("libero_object_no_noops_1.0.0_lerobot", 1.0, "libero_franka"),
         ("libero_goal_no_noops_1.0.0_lerobot", 1.0, "libero_franka"),
